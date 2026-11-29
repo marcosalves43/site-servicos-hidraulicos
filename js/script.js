@@ -56,12 +56,35 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
-
+        let formulario_validacao = true
         const nome = form.nome.value.trim();
         const telefone = form.telefone.value.trim();
         const servico = form.servico.options[form.servico.selectedIndex].text.trim();
         const problema = form.problema.value.trim();
-
+        //validacoes
+        const mostrar_erro_nome = document.querySelector("p#erroNome")
+        const mostrar_erro_telefone = document.querySelector("p#erroTelefone")
+        mostrar_erro_nome.innerText = null
+        document.querySelector("input#nome").style.border = ""
+        mostrar_erro_telefone.innerText = null
+        document.querySelector("input#telefone").style.border = ""
+        
+        if (nome.length == 0){  
+            mostrar_erro_nome.innerText = "Confira seu nome e tente novamente!"
+            mostrar_erro_nome.style.color = "red"
+            document.querySelector("input#nome").style.border = "1px solid red"
+            formulario_validacao = false
+        }
+        if (telefone.length != 11 ||!/^\d{11}$/.test(telefone)){
+            mostrar_erro_telefone.innerText = "Confira seu telefone e tente novamente!"
+            mostrar_erro_telefone.style.color = "red"
+            document.querySelector("input#telefone").style.border = "1px solid red"
+            formulario_validacao = false
+        }
+        if (!formulario_validacao){
+            return;
+        }
+        //fimvalidacoes
         let mensagem =
             "Olá, André! Gostaria de pedir um orçamento.\n\n" +
             "*Nome:* " + nome + "\n" +
