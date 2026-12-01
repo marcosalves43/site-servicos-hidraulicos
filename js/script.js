@@ -57,6 +57,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         let formulario_validacao = true
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/main
         const nome = form.nome.value.trim();
         const telefone = form.telefone.value.trim();
         const servico = form.servico.options[form.servico.selectedIndex].text.trim();
@@ -85,6 +89,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             return;
         }
         //fimvalidacoes
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/main
         let mensagem =
             "Olá, André! Gostaria de pedir um orçamento.\n\n" +
             "*Nome:* " + nome + "\n" +
@@ -100,3 +108,30 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         form.reset();
     });
 })();
+
+document.querySelectorAll(".carrossel").forEach(function (painel) {
+    const trilho = painel.querySelector(".trilho");
+    const controles = painel.querySelector(".controles");
+    const [anterior, proximo] = controles.querySelectorAll("button");
+    const numero = controles.querySelector("b");
+    const ultimo = trilho.children.length - 1;
+    const indice = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+
+    function atualizar() {
+        const atual = indice();
+        numero.textContent = atual + 1;
+        anterior.disabled = atual === 0;
+        proximo.disabled = atual === ultimo;
+    }
+
+    function mover(passo) {
+        trilho.scrollTo({ left: (indice() + passo) * trilho.clientWidth });
+    }
+
+    anterior.onclick = () => mover(-1);
+    proximo.onclick = () => mover(1);
+    trilho.addEventListener("scroll", atualizar);
+    window.addEventListener("resize", atualizar);
+    controles.hidden = false;
+    atualizar();
+});

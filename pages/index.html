@@ -11,9 +11,9 @@
 
 <body>
 
-    <header>
+    <header id="topo">
 
-        <img class="logo" src="../img/logo.jpeg" alt="Logo André Alves">
+        <img class="logo" src="../img/simbolo.png" alt="Logo André Alves">
 
         <nav>
             <ul>
@@ -62,47 +62,72 @@
                 reformas e adequações.
             </p>
 
-            <article>
-                <h3>Reparos de Vazamentos</h3>
-                <p>
-                    Detecção precisa e reparo imediato de vazamentos
-                    ocultos ou aparentes, sem quebra desnecessária.
-                </p>
-            </article>
+            <div class="grade-servicos">
+                <article class="destaque">
+                    <h3>Teste de estanqueidade em gás</h3>
+                    <p>Verificação de vazamentos na rede de gás, com emissão de laudo técnico e ART (Anotação de Responsabilidade Técnica).</p>
+                </article>
+                <article>
+                    <h3>Reparos de Vazamentos</h3>
+                    <p>
+                        Localização e reparo de vazamentos em tubulações de água.
+                    </p>
+                </article>
 
-            <article>
-                <h3>Instalação de Tubulações</h3>
-                <p>
-                    Instalação e manutenção de redes de água fria,
-                    água quente, gás, esgoto e pluvial, executadas
-                    conforme as normas técnicas.
-                </p>
-            </article>
+                <article>
+                    <h3>Instalação de Tubulações</h3>
+                    <p>
+                        Instalação e manutenção de redes de água fria,
+                        água quente, gás, esgoto e pluvial, executadas
+                        conforme as normas técnicas.
+                    </p>
+                </article>
 
-            <article>
-                <h3>Instalação de Equipamentos</h3>
-                <p>
-                    Instalação de chuveiros, torneiras, vasos sanitários,
-                    aquecedores e caixas d'água, respeitando o manual
-                    do fabricante.
-                </p>
-            </article>
+                <article>
+                    <h3>Instalação de Equipamentos</h3>
+                    <p>
+                        Instalação de chuveiros, torneiras, vasos sanitários,
+                        aquecedores e caixas d'água, respeitando o manual
+                        do fabricante.
+                    </p>
+                </article>
 
-            <article>
-                <h3>Modificações Hidráulicas</h3>
-                <p>
-                    Adequação e reforma de sistemas hidráulicos existentes
-                    em obras, reformas e ampliações.
-                </p>
-            </article>
+                <article>
+                    <h3>Modificações Hidráulicas</h3>
+                    <p>
+                        Adequação e reforma de sistemas hidráulicos existentes
+                        para reformas e ampliações.
+                    </p>
+                </article>
 
-            <article>
-                <h3>Prevenção Contra Incêndio</h3>
-                <p>
-                    Instalação de sistemas de combate a incêndio,
-                    incluindo bombas de recalque e rede de hidrantes.
-                </p>
-            </article>
+                <article>
+                    <h3>Prevenção Contra Incêndio</h3>
+                    <p>
+                        Instalação de sistemas de combate a incêndio,
+                        incluindo bombas de recalque e rede de hidrantes.
+                    </p>
+                </article>
+            </div>
+
+            <section class="painel carrossel" id="galeria">
+                <h3>Galeria de serviços realizados</h3>
+
+                <div class="trilho" id="trilho-galeria" tabindex="0" role="region" aria-label="Galeria de serviços realizados">
+                    <img src="../img/img1.jpeg" alt="Banheira de hidromassagem com água" loading="lazy">
+                    <img src="../img/img2.jpeg" alt="Tubulações em uma casa de máquinas" loading="lazy">
+                    <img src="../img/img3.jpeg" alt="Piscina com deck de madeira" loading="lazy">
+                    <img src="../img/img4.jpeg" alt="vazo branco" loading="lazy">
+                    <img src="../img/img5.jpeg" alt="Coletores solares instalados no telhado" loading="lazy">
+                    <img src="../img/img6.jpeg" alt="Piscina e uma parede de pedras" loading="lazy">
+                    <img src="../img/img7.jpeg" alt="Tubulação aparente na parede" loading="lazy">
+                </div>
+
+                <div class="controles" hidden>
+                    <button type="button" aria-label="Foto anterior" aria-controls="trilho-galeria">←</button>
+                    <span aria-live="polite">Foto <b>1</b> de 7</span>
+                    <button type="button" aria-label="Próxima foto" aria-controls="trilho-galeria">→</button>
+                </div>
+            </section>
 
         </section>
 
@@ -133,12 +158,84 @@
                 <li class="credencial"><span>Qualidade no Serviço</span></li>
             </ul>
 
-            <div class="experiencia-imagens">
-                <img src="" alt="Serviço hidráulico realizado por André Alves">
-                <img src="" alt="Instalação hidráulica realizada por André Alves">
-                <img src="" alt="Manutenção hidráulica realizada por André Alves">
-                <img src="" alt="Obra hidráulica realizada por André Alves">
-            </div>
+            <section class="painel carrossel" id="faq">
+                <h3>Perguntas frequentes</h3>
+
+                <div class="trilho" id="trilho-faq" tabindex="0" role="region" aria-label="Perguntas frequentes">
+                    <div class="topico">
+                        <h4>Serviços hidráulicos</h4>
+
+                        <details>
+                            <summary>Quais tipos de serviços hidráulicos são realizados?</summary>
+                            <p>São realizados serviços hidráulicos completos, desde as etapas iniciais da instalação, como o esgoto primário, até a instalação dos componentes e o acabamento final.</p>
+                        </details>
+
+                        <details>
+                            <summary>É necessário quebrar paredes ou pisos para realizar um serviço hidráulico?</summary>
+                            <p>Depende do tipo de serviço e das condições da instalação existente. Cada situação precisa ser avaliada para identificar a melhor solução e evitar quebras desnecessárias.</p>
+                        </details>
+
+                        <details>
+                            <summary>Como saber se o produto escolhido realmente atenderá às minhas necessidades?</summary>
+                            <p>A escolha dos produtos deve considerar as características da instalação e as necessidades do cliente. O ideal é avaliar cada situação antes de definir os materiais mais adequados.</p>
+                        </details>
+                    </div>
+
+                    <div class="topico">
+                        <h4>Orçamento e execução</h4>
+
+                        <details>
+                            <summary>Como é definido o valor de um serviço hidráulico?</summary>
+                            <p>O orçamento é definido de acordo com as características da obra e a quantidade de ambientes que receberão instalações hidráulicas, como banheiros, lavabos e lavanderias.</p>
+                        </details>
+
+                        <details>
+                            <summary>Quanto tempo demora para concluir um serviço hidráulico?</summary>
+                            <p>O prazo depende do tipo de serviço, da complexidade da instalação e das condições encontradas no local.</p>
+                        </details>
+
+                        <details>
+                            <summary>O orçamento pode sofrer alterações durante a execução do serviço?</summary>
+                            <p>Sim. Caso sejam necessárias alterações ou serviços adicionais durante a execução, os novos valores serão avaliados e combinados separadamente com o cliente.</p>
+                        </details>
+                    </div>
+
+                    <div class="topico">
+                        <h4>Garantia e qualidade</h4>
+
+                        <details>
+                            <summary>Qual é o prazo de garantia dos serviços prestados?</summary>
+                            <p>A garantia é oferecida sobre a mão de obra executada. Caso seja identificado algum problema relacionado à execução do serviço, será realizado o reparo necessário. A garantia não contempla peças e materiais utilizados.</p>
+                        </details>
+
+                        <details>
+                            <summary>O que acontece se o serviço apresentar algum problema depois de concluído?</summary>
+                            <p>Caso seja identificado algum problema relacionado à execução do serviço, o profissional contratado ficará responsável por realizar os reparos necessários.</p>
+                        </details>
+                    </div>
+
+                    <div class="topico">
+                        <h4>Sistemas hidráulicos e gás</h4>
+
+                        <details>
+                            <summary>Como funciona um sistema de pressurização?</summary>
+                            <p>O sistema hidráulico é dimensionado de acordo com as características e necessidades do projeto, considerando o tipo de construção, seja uma casa, prédio ou barracão.</p>
+                            <p>A pressurização tem como objetivo melhorar a vazão e a pressão da água em pontos de utilização, como chuveiros e torneiras de cozinha, proporcionando mais conforto e melhor desempenho no uso diário.</p>
+                        </details>
+
+                        <details>
+                            <summary>Como funciona o teste de estanqueidade em instalações de gás?</summary>
+                            <p>O teste de estanqueidade é um procedimento utilizado para verificar a existência de vazamentos na instalação de gás, contribuindo para a segurança do sistema. O serviço oferecido inclui a emissão de laudo técnico e ART (Anotação de Responsabilidade Técnica), seguindo os requisitos das normas técnicas aplicáveis.</p>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="controles" hidden>
+                    <button type="button" aria-label="Tópico anterior" aria-controls="trilho-faq">←</button>
+                    <span aria-live="polite">Tópico <b>1</b> de 4</span>
+                    <button type="button" aria-label="Próximo tópico" aria-controls="trilho-faq">→</button>
+                </div>
+            </section>
 
         </section>
 
@@ -173,7 +270,7 @@
                         <select id="servico" name="servico" required>
                             <option value="">Selecione o serviço</option>
                             <option value="vazamento">Conserto de vazamento</option>
-                            <option value="desentupimento">Desentupimento</option>
+                            <option value="estanqueidade">Teste de estanqueidade em gás com laudo e ART</option>
                             <option value="instalacao">Instalação hidráulica</option>
                             <option value="manutencao">Manutenção hidráulica</option>
                             <option value="outro">Outro serviço</option>
@@ -219,6 +316,7 @@
             Todos os direitos reservados.
         </div>
 
+        <a class="voltar-topo" href="#topo">↑ Voltar ao topo</a>
     </footer>
 
 </body>
