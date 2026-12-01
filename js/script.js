@@ -57,7 +57,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         let formulario_validacao = true
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
         const nome = form.nome.value.trim();
         const telefone = form.telefone.value.trim();
         const servico = form.servico.options[form.servico.selectedIndex].text.trim();
@@ -86,7 +89,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             return;
         }
         //fimvalidacoes
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
         let mensagem =
             "Olá, André! Gostaria de pedir um orçamento.\n\n" +
             "*Nome:* " + nome + "\n" +
