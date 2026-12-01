@@ -4,7 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serviços Hidráulicos</title>
+    <meta name="description" content="André Alves - Bombeiro Hidráulico: reparo de vazamentos, instalações hidráulicas, prevenção contra incêndio e teste de estanqueidade em gás com laudo e ART.">
+    <meta name="theme-color" content="#1f369c">
+    <link rel="icon" href="../img/simbolo.png">
+    <title>Serviços Hidráulicos | André Alves</title>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/script.js" defer></script>
 </head>
@@ -20,7 +23,7 @@
                 <li><a href="#inicio">Início</a></li>
                 <li><a href="#servicos">Serviços</a></li>
                 <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#contato" class="nav-cta">Orçamento</a></li>
             </ul>
         </nav>
 
@@ -42,13 +45,9 @@
                 Qualidade garantida por quem entende de verdade do assunto.
             </p>
 
-            <a href="#contato">
-                <button type="button">Pedir Orçamento</button>
-            </a>
+            <a class="btn btn-primario" href="#contato">Pedir Orçamento</a>
 
-            <a href="#servicos">
-                <button type="button">Ver Serviços</button>
-            </a>
+            <a class="btn btn-secundario" href="#servicos">Ver Serviços</a>
 
         </section>
 
@@ -64,7 +63,7 @@
 
             <div class="grade-servicos">
                 <article class="destaque">
-                    <h3>Teste de estanqueidade em gás</h3>
+                    <h3>Teste de Estanqueidade em Gás</h3>
                     <p>Verificação de vazamentos na rede de gás, com emissão de laudo técnico e ART (Anotação de Responsabilidade Técnica).</p>
                 </article>
                 <article>
@@ -95,7 +94,7 @@
                 <article>
                     <h3>Modificações Hidráulicas</h3>
                     <p>
-                        Adequação e reforma de sistemas hidráulicos existentes
+                        Adequação de sistemas hidráulicos existentes
                         para reformas e ampliações.
                     </p>
                 </article>
@@ -112,20 +111,25 @@
             <section class="painel carrossel" id="galeria">
                 <h3>Galeria de serviços realizados</h3>
 
-                <div class="trilho" id="trilho-galeria" tabindex="0" role="region" aria-label="Galeria de serviços realizados">
-                    <img src="../img/img1.jpeg" alt="Banheira de hidromassagem com água" loading="lazy">
-                    <img src="../img/img2.jpeg" alt="Tubulações em uma casa de máquinas" loading="lazy">
-                    <img src="../img/img3.jpeg" alt="Piscina com deck de madeira" loading="lazy">
-                    <img src="../img/img4.jpeg" alt="vazo branco" loading="lazy">
-                    <img src="../img/img5.jpeg" alt="Coletores solares instalados no telhado" loading="lazy">
-                    <img src="../img/img6.jpeg" alt="Piscina e uma parede de pedras" loading="lazy">
-                    <img src="../img/img7.jpeg" alt="Tubulação aparente na parede" loading="lazy">
+                <div class="palco">
+                    <div class="trilho" id="trilho-galeria" tabindex="0" role="region" aria-label="Galeria de serviços realizados">
+                        <img src="../img/img1.jpeg" alt="Banheira de hidromassagem com água" loading="lazy">
+                        <img src="../img/img2.jpeg" alt="Tubulações em uma casa de máquinas" loading="lazy">
+                        <img src="../img/img3.jpeg" alt="Piscina com deck de madeira" loading="lazy">
+                        <img src="../img/img4.jpeg" alt="Vaso sanitário branco instalado" loading="lazy">
+                        <img src="../img/img5.jpeg" alt="Coletores solares instalados no telhado" loading="lazy">
+                        <img src="../img/img6.jpeg" alt="Piscina e uma parede de pedras" loading="lazy">
+                        <img src="../img/img7.jpeg" alt="Tubulação aparente na parede" loading="lazy">
+                    </div>
+
+                    <button type="button" class="seta seta-anterior" data-passo="-1" aria-label="Foto anterior" aria-controls="trilho-galeria" hidden>←</button>
+                    <button type="button" class="seta seta-proximo" data-passo="1" aria-label="Próxima foto" aria-controls="trilho-galeria" hidden>→</button>
                 </div>
 
                 <div class="controles" hidden>
-                    <button type="button" aria-label="Foto anterior" aria-controls="trilho-galeria">←</button>
-                    <span aria-live="polite">Foto <b>1</b> de 7</span>
-                    <button type="button" aria-label="Próxima foto" aria-controls="trilho-galeria">→</button>
+                    <div class="pontos" role="group" aria-label="Escolher foto"></div>
+                    <span class="contador" aria-live="polite">Foto <b>1</b> de 7</span>
+                    <p class="legenda"></p>
                 </div>
             </section>
 
@@ -158,10 +162,10 @@
                 <li class="credencial"><span>Qualidade no Serviço</span></li>
             </ul>
 
-            <section class="painel carrossel" id="faq">
+            <section class="painel" id="faq">
                 <h3>Perguntas frequentes</h3>
 
-                <div class="trilho" id="trilho-faq" tabindex="0" role="region" aria-label="Perguntas frequentes">
+                <div class="topicos">
                     <div class="topico">
                         <h4>Serviços hidráulicos</h4>
 
@@ -204,7 +208,7 @@
                         <h4>Garantia e qualidade</h4>
 
                         <details>
-                            <summary>Qual é o prazo de garantia dos serviços prestados?</summary>
+                            <summary>Como funciona a garantia dos serviços prestados?</summary>
                             <p>A garantia é oferecida sobre a mão de obra executada. Caso seja identificado algum problema relacionado à execução do serviço, será realizado o reparo necessário. A garantia não contempla peças e materiais utilizados.</p>
                         </details>
 
@@ -229,12 +233,6 @@
                         </details>
                     </div>
                 </div>
-
-                <div class="controles" hidden>
-                    <button type="button" aria-label="Tópico anterior" aria-controls="trilho-faq">←</button>
-                    <span aria-live="polite">Tópico <b>1</b> de 4</span>
-                    <button type="button" aria-label="Próximo tópico" aria-controls="trilho-faq">→</button>
-                </div>
             </section>
 
         </section>
@@ -246,7 +244,7 @@
                 <h2>Precisa de Ajuda?</h2>
                 <p>
                     Preencha o formulário abaixo ou chame diretamente
-                    no WhatsApp para um retorno imediato.
+                    no WhatsApp para um retorno rápido.
                 </p>
             </div>
 
@@ -255,14 +253,14 @@
 
                     <div class="form-group">
                         <label for="nome">Nome Completo</label>
-                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
-                        <p id="erroNome"></p>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" aria-describedby="erroNome" required>
+                        <p id="erroNome" role="alert"></p>
                     </div>
 
                     <div class="form-group">
                         <label for="telefone">Telefone / WhatsApp</label>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
-                        <p id="erroTelefone"></p>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel-national" aria-describedby="erroTelefone" required>
+                        <p id="erroTelefone" role="alert"></p>
                     </div>
 
                     <div class="form-group">
@@ -305,7 +303,7 @@
         <nav class="footer-links">
             <a href="https://wa.me/5500000000000">WhatsApp</a>
             <a href="mailto:andre@example.com">E-mail</a>
-            <a href="#">Instagram</a>
+            
         </nav>
 
         <a href="#servicos" class="services">Serviços</a>

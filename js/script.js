@@ -57,12 +57,9 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     form.addEventListener("submit", function (e) {
         e.preventDefault();
         let formulario_validacao = true
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/main
         const nome = form.nome.value.trim();
-        const telefone = form.telefone.value.trim();
+        const telefone = form.telefone.value.replace(/\D/g, "");
         const servico = form.servico.options[form.servico.selectedIndex].text.trim();
         const problema = form.problema.value.trim();
         //validacoes
@@ -79,7 +76,7 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             document.querySelector("input#nome").style.border = "1px solid red"
             formulario_validacao = false
         }
-        if (telefone.length != 11 ||!/^\d{11}$/.test(telefone)){
+        if (telefone.length != 10 ||!/^\d{10}$/.test(telefone)){
             mostrar_erro_telefone.innerText = "Confira seu telefone e tente novamente!"
             mostrar_erro_telefone.style.color = "red"
             document.querySelector("input#telefone").style.border = "1px solid red"
@@ -89,10 +86,7 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             return;
         }
         //fimvalidacoes
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/main
         let mensagem =
             "Olá, André! Gostaria de pedir um orçamento.\n\n" +
             "*Nome:* " + nome + "\n" +
@@ -109,29 +103,151 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     });
 })();
 
+
+(function () {
+    const links = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+    const secoes = new Map();
+    links.forEach(function (link) {
+        const secao = document.querySelector(link.getAttribute("href"));
+        if (secao) secoes.set(secao, link);
+    });
+    if (!secoes.size || !("IntersectionObserver" in window)) return;
+
+    
+    const observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+            if (!entrada.isIntersecting) return;
+            links.forEach(function (l) {
+                l.classList.remove("ativo");
+                l.removeAttribute("aria-current");
+            });
+            const atual = secoes.get(entrada.target);
+            atual.classList.add("ativo");
+            atual.setAttribute("aria-current", "true");
+        });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    secoes.forEach(function (_, secao) { observador.observe(secao); });
+})();
+
+
+
 document.querySelectorAll(".carrossel").forEach(function (painel) {
     const trilho = painel.querySelector(".trilho");
     const controles = painel.querySelector(".controles");
-    const [anterior, proximo] = controles.querySelectorAll("button");
+    const setas = Array.from(painel.querySelectorAll("[data-passo]"));
+    const [anterior, proximo] = setas;
     const numero = controles.querySelector("b");
-    const ultimo = trilho.children.length - 1;
-    const indice = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+    const caixaPontos = controles.querySelector(".pontos");
+    const legenda = controles.querySelector(".legenda");
+    const itens = Array.from(trilho.children);
+    const ultimo = itens.length - 1;
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const indice = () => trilho.clientWidth ? Math.round(trilho.scrollLeft / trilho.clientWidth) : 0;
+
+    const pontos = itens.map(function (item, i) {
+        const ponto = document.createElement("button");
+        ponto.type = "button";
+        ponto.className = "ponto";
+        ponto.setAttribute("aria-label", "Ir para a foto " + (i + 1));
+        ponto.addEventListener("click", function () { ir(i); });
+        caixaPontos.appendChild(ponto);
+        return ponto;
+    });
 
     function atualizar() {
-        const atual = indice();
+        const atual = Math.min(Math.max(indice(), 0), ultimo);
         numero.textContent = atual + 1;
         anterior.disabled = atual === 0;
         proximo.disabled = atual === ultimo;
+        legenda.textContent = itens[atual].alt || "";
+        pontos.forEach(function (ponto, i) {
+            ponto.setAttribute("aria-current", String(i === atual));
+        });
     }
 
-    function mover(passo) {
-        trilho.scrollTo({ left: (indice() + passo) * trilho.clientWidth });
+    function ir(i) {
+        const destino = Math.min(Math.max(i, 0), ultimo);
+        trilho.scrollTo({
+            left: destino * trilho.clientWidth,
+            behavior: reduzirMovimento.matches ? "auto" : "smooth"
+        });
     }
 
-    anterior.onclick = () => mover(-1);
-    proximo.onclick = () => mover(1);
-    trilho.addEventListener("scroll", atualizar);
+    setas.forEach(function (botao) {
+        botao.hidden = false;
+        botao.addEventListener("click", function () {
+            ir(indice() + Number(botao.dataset.passo));
+        });
+    });
+
+    trilho.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); ir(indice() - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); ir(indice() + 1); }
+    });
+    trilho.addEventListener("scroll", atualizar, { passive: true });
     window.addEventListener("resize", atualizar);
     controles.hidden = false;
     atualizar();
 });
+
+
+(function () {
+    const faq = document.getElementById("faq");
+    const titulo = faq && faq.querySelector("h3");
+    const topicos = faq ? Array.from(faq.querySelectorAll(".topico")) : [];
+    if (!titulo || !topicos.length) return;
+
+    const abas = document.createElement("div");
+    abas.className = "abas";
+    abas.setAttribute("role", "tablist");
+    abas.setAttribute("aria-label", "Assuntos das perguntas frequentes");
+
+    function selecionar(i, focar) {
+        topicos.forEach(function (topico, j) {
+            topico.hidden = j !== i;
+            botoes[j].setAttribute("aria-selected", String(j === i));
+            botoes[j].tabIndex = j === i ? 0 : -1;
+        });
+        if (focar) botoes[i].focus();
+    }
+
+    const botoes = topicos.map(function (topico, i) {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "aba";
+        botao.id = "aba-faq-" + i;
+        botao.setAttribute("role", "tab");
+        botao.setAttribute("aria-controls", "painel-faq-" + i);
+        botao.textContent = topico.querySelector("h4").textContent.trim();
+
+        botao.addEventListener("click", function () { selecionar(i); });
+        botao.addEventListener("keydown", function (e) {
+            const total = topicos.length;
+            if (e.key === "ArrowRight") { e.preventDefault(); selecionar((i + 1) % total, true); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); selecionar((i - 1 + total) % total, true); }
+            if (e.key === "Home") { e.preventDefault(); selecionar(0, true); }
+            if (e.key === "End") { e.preventDefault(); selecionar(total - 1, true); }
+        });
+        abas.appendChild(botao);
+
+        topico.id = "painel-faq-" + i;
+        topico.setAttribute("role", "tabpanel");
+        topico.setAttribute("aria-labelledby", botao.id);
+
+       
+        topico.querySelectorAll("details").forEach(function (item) {
+            item.addEventListener("toggle", function () {
+                if (!item.open) return;
+                topico.querySelectorAll("details[open]").forEach(function (outro) {
+                    if (outro !== item) outro.open = false;
+                });
+            });
+        });
+        return botao;
+    });
+
+    titulo.insertAdjacentElement("afterend", abas);
+    faq.classList.add("com-abas");
+    selecionar(0);
+})();
