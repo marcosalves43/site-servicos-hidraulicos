@@ -45,6 +45,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") fechar();
     });
+    // Fecha o menu ao tocar/clicar fora dele (antes ele ficava aberto por cima da página)
+    document.addEventListener("click", function (e) {
+        if (lista.classList.contains("open") && !nav.contains(e.target) && !botao.contains(e.target)) fechar();
+    });
     window.matchMedia("(min-width: 768px)").addEventListener("change", fechar);
 })();
 
@@ -76,7 +80,9 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             document.querySelector("input#nome").style.border = "1px solid red"
             formulario_validacao = false
         }
-        if (telefone.length != 10 ||!/^\d{10}$/.test(telefone)){
+        // DDD + número: 10 dígitos (fixo) ou 11 dígitos (celular com o 9 na frente).
+        // Antes só aceitava 10, então todo celular, ex.: (34) 99999-8888, dava erro.
+        if (!/^\d{10,11}$/.test(telefone)){
             mostrar_erro_telefone.innerText = "Confira seu telefone e tente novamente!"
             mostrar_erro_telefone.style.color = "red"
             document.querySelector("input#telefone").style.border = "1px solid red"

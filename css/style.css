@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap");
-
+/* A fonte Sora agora é carregada por <link> no index.html (evita o @import, que atrasa a renderização) */
 
 :root {
   --blue: #1f369c;
@@ -42,14 +41,19 @@ header nav a:hover { color: var(--orange); }
 header nav a.ativo { color: var(--orange); }
 
 
+/* Botão "hambúrguer": 44x44px é o tamanho mínimo recomendado para toque no celular */
 .menu-toggle {
-  display: none; flex-direction: column; justify-content: center; gap: 5px;
-  width: 32px; height: 32px; background: none; border: 0; cursor: pointer;
+  display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  width: 44px; height: 44px; background: none; border: 0; border-radius: 8px; cursor: pointer;
 }
-.menu-toggle span { display: block; height: 3px; background: var(--blue); border-radius: 2px; }
+.menu-toggle span { display: block; width: 26px; height: 3px; background: var(--blue); border-radius: 2px; transition: transform .25s, opacity .25s; }
+/* Quando o menu está aberto, as 3 linhas viram um "X" */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 #inicio {
   background: linear-gradient(rgb(31 54 156 / 94%), rgb(31 54 156 / 94%)), url("../img/PadraoLogoGrade.png") center / 740px auto repeat var(--blue);
-  color: #fff; padding: 80px var(--gutter);
+  color: #fff; padding: clamp(56px, 14vw, 80px) var(--gutter);
   display: flex; flex-direction: column; align-items: flex-start;
 }
 #inicio > p:first-child {
@@ -62,7 +66,8 @@ header nav a.ativo { color: var(--orange); }
   content: ""; width: 12px; height: 12px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235a2800'%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-#inicio h1 { font-size: 48px; line-height: 56px; font-weight: 800; margin-bottom: 24px; }
+/* clamp(mínimo, ideal, máximo): o título cresce junto com a tela, sem estourar no celular */
+#inicio h1 { font-size: clamp(34px, 6vw + 16px, 64px); line-height: 1.15; font-weight: 800; margin-bottom: 24px; overflow-wrap: break-word; }
 #inicio > p:nth-of-type(2) { font-size: 18px; line-height: 28px; color: #c9d0ee; margin-bottom: 40px; max-width: 600px; }
 #inicio > a.btn {
   display: flex; align-items: center; justify-content: center;
@@ -76,7 +81,7 @@ header nav a.ativo { color: var(--orange); }
 
 #servicos { background: var(--surface-2); padding: clamp(72px, 9vw, 112px) var(--gutter); text-align: center; }
 #servicos > h2, #sobre h2, .help-section h2 {
-  font-size: 32px; line-height: 40px; font-weight: 800; color: var(--blue-dark);
+  font-size: clamp(26px, 3vw + 16px, 32px); line-height: 1.25; font-weight: 800; color: var(--blue-dark);
 }
 #servicos > p { font-size: 16px; line-height: 24px; color: var(--muted); max-width: 340px; margin: 20px auto 72px; }
 #servicos article {
@@ -172,7 +177,8 @@ header nav a.ativo { color: var(--orange); }
 #galeria img {
     display: block;
     width: 100%;
-    height: clamp(260px, 62vw, 520px);
+    /* min(520px, 70vh): no notebook ou celular deitado a foto não fica maior que a tela */
+    height: clamp(240px, 62vw, min(520px, 70vh));
     object-fit: contain;
 }
 
@@ -362,9 +368,6 @@ header nav a.ativo { color: var(--orange); }
 footer { background: var(--footer); padding: 64px var(--gutter) 40px; text-align: center; }
 footer .logo { max-width: none; margin: 0 auto 28px; }
 footer img.logo { display: block; height: 44px; width: auto; mix-blend-mode: multiply; }
-.logo-main { display: flex; justify-content: center; align-items: center; gap: 8px; color: #333; font-weight: 800; font-size: 22px; line-height: 1.1; }
-.logo-icon { color: var(--blue); font-size: 28px; }
-.logo-subtitle { color: #666; font-size: 10px; letter-spacing: 2px; margin-top: 2px; }
 .footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 28px; }
 .footer-links a, footer .services { color: #4a4c5c; font-size: 16px; line-height: 24px; text-decoration: underline; }
 footer .services { display: inline-block; margin-bottom: 36px; }
@@ -372,7 +375,8 @@ footer .services { display: inline-block; margin-bottom: 36px; }
 .copyright { font-size: 16px; line-height: 24px; color: var(--ink); }
 
 @media (max-width: 767px) {
-  .menu-toggle { display: flex; }
+  /* margin-left: auto empurra o botão para a direita (antes ele ficava no meio do cabeçalho) */
+  .menu-toggle { display: flex; margin-left: auto; }
   .menu-toggle + nav ul {
     display: none; flex-direction: column; gap: 0;
     position: absolute; top: 64px; left: 0; width: 100%;
@@ -381,6 +385,14 @@ footer .services { display: inline-block; margin-bottom: 36px; }
   .menu-toggle + nav ul.open { display: flex; }
   .menu-toggle + nav a { display: block; padding: 16px; font-size: 16px; }
   .footer-links { flex-wrap: wrap; }
+}
+
+/* Celulares pequenos (até 480px): menos espaço interno para sobrar largura para o texto */
+@media (max-width: 480px) {
+  #faq summary { padding: 14px 16px; font-size: 14px; }
+  .topico details > p { padding: 0 16px 16px; font-size: 14px; }
+  .credenciais { gap: 20px 16px; }
+  .credencial span { font-size: 13px; }
 }
 
 
@@ -408,7 +420,7 @@ footer .services { display: inline-block; margin-bottom: 36px; }
   header nav a.nav-cta:hover { transform: translateY(-1px); opacity: .92; }
 
   #inicio { display: block; padding-top: 120px; padding-bottom: 120px; }
-  #inicio h1 { font-size: 64px; line-height: 72px; max-width: 760px; }
+  #inicio h1 { max-width: 760px; }
   #inicio > p:nth-of-type(2) { font-size: 20px; line-height: 32px; }
   #inicio > a.btn { display: inline-flex; width: 240px; vertical-align: top; }
   #inicio > a.btn + a.btn { margin: 0 0 0 16px; }
@@ -423,4 +435,9 @@ footer .services { display: inline-block; margin-bottom: 36px; }
 #galeria > h3,
 #faq > h3 {
     text-align: center;
+}
+
+/* Efeito de "subir" no hover só em telas com mouse (no toque ele ficava "preso" depois do clique) */
+@media (hover: none) {
+  #inicio > a.btn:hover, header nav a.nav-cta:hover { transform: none; }
 }
