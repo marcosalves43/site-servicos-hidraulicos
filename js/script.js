@@ -1,9 +1,25 @@
-const WHATSAPP_NUMERO = "999999999";
+// Informe o WhatsApp comercial do André com DDD (ex.: 34999998888 ou 5534999998888).
+// Não coloque um número fictício: o formulário envia dados do cliente para este destino.
+const WHATSAPP_NUMERO = "5534999917958";
 
+function obterNumeroWhatsApp() {
+    const numero = WHATSAPP_NUMERO.replace(/\D/g, "");
+    if (/^55\d{10,11}$/.test(numero)) return numero;
+    if (/^\d{10,11}$/.test(numero)) return "55" + numero;
+    return "";
+}
 
-
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
-    link.href = "https://wa.me/" + WHATSAPP_NUMERO;
+const numeroWhatsApp = obterNumeroWhatsApp();
+document.querySelectorAll("[data-whatsapp-link]").forEach(function (link) {
+    if (numeroWhatsApp) {
+        link.href = "https://wa.me/" + numeroWhatsApp;
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("title");
+    } else {
+        link.href = "#contato";
+        link.setAttribute("aria-disabled", "true");
+        link.title = "Configure o número comercial do WhatsApp para ativar este link.";
+    }
 });
 
 
@@ -48,7 +64,13 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     document.addEventListener("click", function (e) {
         if (lista.classList.contains("open") && !nav.contains(e.target) && !botao.contains(e.target)) fechar();
     });
-    window.matchMedia("(min-width: 768px)").addEventListener("change", fechar);
+    const consultaDesktop = window.matchMedia("(min-width: 768px)");
+    if (consultaDesktop.addEventListener) {
+        consultaDesktop.addEventListener("change", fechar);
+    } else {
+        // Compatibilidade com versões antigas do Safari.
+        consultaDesktop.addListener(fechar);
+    }
 })();
 
 
@@ -59,7 +81,15 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
-        let formulario_validacao = true
+        let formulario_validacao = true;
+
+        const status = document.getElementById("whatsappStatus");
+        status.textContent = "";
+
+        if (!numeroWhatsApp) {
+            status.textContent = "O contato pelo WhatsApp ainda não está configurado. Informe o número comercial com DDD.";
+            return;
+        }
 
         const nome = form.nome.value.trim();
         const telefone = form.telefone.value.replace(/\D/g, "");
@@ -68,9 +98,9 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         //validacoes
         const mostrar_erro_nome = document.querySelector("p#erroNome")
         const mostrar_erro_telefone = document.querySelector("p#erroTelefone")
-        mostrar_erro_nome.innerText = null
+        mostrar_erro_nome.textContent = ""
         document.querySelector("input#nome").style.border = ""
-        mostrar_erro_telefone.innerText = null
+        mostrar_erro_telefone.textContent = ""
         document.querySelector("input#telefone").style.border = ""
 
         if (nome.length == 0){
@@ -92,8 +122,7 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         //fimvalidacoes
 
         let mensagem =
-            "Olá, André! Gostaria de pedir um orçamento.\n\n" +
-            "*Nome:* " + nome + "\n" +
+            "Olá, André! Meu nome é " + nome + " e gostaria de pedir um orçamento.\n\n" +
             "*Telefone:* " + telefone + "\n" +
             "*Serviço:* " + servico;
 
@@ -101,12 +130,11 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             mensagem += "\n*Detalhes:* " + problema;
         }
 
-       
         mensagem += "\n\nVou enviar fotos e vídeos em seguida para facilitar a análise.";
 
-        const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensagem);
-        window.open(url, "_blank", "noopener");
-        form.reset();
+        const url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensagem);
+        // Navegação na mesma aba evita bloqueio de pop-up e mantém o link pré-preenchido.
+        window.location.assign(url);
     });
 })();
 

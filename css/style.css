@@ -360,6 +360,9 @@ header nav a.ativo { color: var(--orange); }
   background: var(--blue); color: #fff; font-size: 14px; font-weight: 700;
 }
 .submit-btn:hover { opacity: .92; }
+.form-status { min-height: 0; margin: 12px 0 0; color: #a12d20; font-size: 14px; line-height: 20px; }
+.form-status:empty { display: none; }
+.whatsapp-btn[aria-disabled="true"] { opacity: .7; }
 .or { display: flex; align-items: center; gap: 12px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; margin: 20px 0; color: var(--muted); }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .whatsapp-btn {
