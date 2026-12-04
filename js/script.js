@@ -1,4 +1,3 @@
-
 const WHATSAPP_NUMERO = "999999999";
 
 
@@ -38,14 +37,14 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
     });
 
-   
+
     lista.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", fechar);
     });
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") fechar();
     });
-    // Fecha o menu ao tocar/clicar fora dele (antes ele ficava aberto por cima da página)
+    
     document.addEventListener("click", function (e) {
         if (lista.classList.contains("open") && !nav.contains(e.target) && !botao.contains(e.target)) fechar();
     });
@@ -73,15 +72,14 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
         document.querySelector("input#nome").style.border = ""
         mostrar_erro_telefone.innerText = null
         document.querySelector("input#telefone").style.border = ""
-        
-        if (nome.length == 0){  
+
+        if (nome.length == 0){
             mostrar_erro_nome.innerText = "Confira seu nome e tente novamente!"
             mostrar_erro_nome.style.color = "red"
             document.querySelector("input#nome").style.border = "1px solid red"
             formulario_validacao = false
         }
-        // DDD + número: 10 dígitos (fixo) ou 11 dígitos (celular com o 9 na frente).
-        // Antes só aceitava 10, então todo celular, ex.: (34) 99999-8888, dava erro.
+       
         if (!/^\d{10,11}$/.test(telefone)){
             mostrar_erro_telefone.innerText = "Confira seu telefone e tente novamente!"
             mostrar_erro_telefone.style.color = "red"
@@ -103,6 +101,9 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
             mensagem += "\n*Detalhes:* " + problema;
         }
 
+       
+        mensagem += "\n\nVou enviar fotos e vídeos em seguida para facilitar a análise.";
+
         const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensagem);
         window.open(url, "_blank", "noopener");
         form.reset();
@@ -119,7 +120,7 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
     });
     if (!secoes.size || !("IntersectionObserver" in window)) return;
 
-    
+
     const observador = new IntersectionObserver(function (entradas) {
         entradas.forEach(function (entrada) {
             if (!entrada.isIntersecting) return;
@@ -241,7 +242,7 @@ document.querySelectorAll(".carrossel").forEach(function (painel) {
         topico.setAttribute("role", "tabpanel");
         topico.setAttribute("aria-labelledby", botao.id);
 
-       
+
         topico.querySelectorAll("details").forEach(function (item) {
             item.addEventListener("toggle", function () {
                 if (!item.open) return;
